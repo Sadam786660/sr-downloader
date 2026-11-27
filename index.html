@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>SR Downloader</title>
+<link rel="manifest" href="/manifest.json">
+<meta name="theme-color" content="#0b3d2e">
+<link rel="icon" href="SR.jpg">
+<style>
+body{background:#0b3d2e;color:white;font-family:sans-serif;text-align:center;padding:20px}
+img{width:120px;border-radius:25px;border:3px solid gold}
+.box{background:white;color:black;padding:20px;border-radius:20px;margin-top:15px}
+input{width:95%;padding:15px;border-radius:12px;border:2px solid #0b3d2e;font-size:16px}
+button{background:#FFD700;padding:15px 25px;border:none;border-radius:12px;font-size:18px;font-weight:bold;margin-top:15px;width:100%}
+#result{margin-top:15px;font-weight:bold;color:#0b3d2e}
+#dl{background:#0b3d2e;color:white;display:none}
+</style>
+</head>
+<body>
+<img src="SR.jpg">
+<h1>SADAM RAHOOJO</h1>
+<p>Ek Dabba - Sab Download</p>
+<div class="box">
+<p>Paste karo koi bhi Link 👇</p>
+<input id="link" placeholder="YouTube / TikTok / Facebook link yahan paste karo...">
+<button onclick="check()">PEHCHANO</button>
+<p id="result"></p>
+<button id="dl" onclick="download()">⬇️ AB DOWNLOAD KARO</button>
+</div>
+<script>
+let mylink="";
+function check(){
+let l=document.getElementById('link').value;
+mylink=l;
+let r=document.getElementById('result');
+let d=document.getElementById('dl');
+if(l.includes('youtube')||l.includes('youtu.be')){r.innerText='✅ Ye YouTube hai! Tayyar hai.';d.style.display='block';}
+else if(l.includes('tiktok')){r.innerText='✅ Ye TikTok hai! Tayyar hai.';d.style.display='block';}
+else if(l.includes('facebook')||l.includes('fb.')){r.innerText='✅ Ye Facebook hai! Tayyar hai.';d.style.display='block';}
+else if(l.includes('snapchat')||l.includes('snap')){r.innerText='✅ Ye Snapchat hai! Tayyar hai.';d.style.display='block';}
+else if(l==''){r.innerText='Pehle link to daalo Sadam!';}
+else{r.innerText='❌ Ye link samajh nahi aaya.';}
+}
+function download(){
+if(!mylink){alert('Pehle PEHCHANO dabao');return;}
+document.getElementById('result').innerText='⏳ Download ho raha hai... thora sabar karo Sadam...';
+window.location.href="/download?url="+encodeURIComponent(mylink);
+}
+</script>
+</body>
+</html>
